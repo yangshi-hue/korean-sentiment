@@ -1,14 +1,26 @@
-# Korean Movie Review Sentiment Classifier
-
-Classifying Korean movie reviews (NSMC dataset) as positive or negative.
-
-Work in progress.
-
 \# Korean Movie Review Sentiment Classifier
 
 
 
-Classifying Korean movie reviews (NSMC dataset) as positive or negative.
+Classifying Korean movie reviews (NSMC dataset) as positive or negative, comparing a classical baseline with a fine-tuned Korean transformer.
+
+
+
+\## Results
+
+
+
+| Model | Test accuracy | F1 (neg / pos) | Approx. errors on 48,361 reviews |
+
+|---|---|---|---|
+
+| TF-IDF + Logistic Regression | 86.4% | 0.86 / 0.86 | \~6,600 |
+
+| KcBERT (fine-tuned) | \*\*90.5%\*\* | 0.90 / 0.91 | \~4,600 |
+
+
+
+The transformer makes about 30% fewer errors than the baseline on the same test set.
 
 
 
@@ -22,31 +34,59 @@ Classifying Korean movie reviews (NSMC dataset) as positive or negative.
 
 
 
-\## Baseline: TF-IDF + Logistic Regression
-
-\- Character n-grams (1-3), 200k features
-
-\- Test accuracy: \*\*86.4%\*\* (F1 0.86 for both classes)
+\## Models
 
 
 
-\## Error analysis (baseline)
+\*\*Baseline:\*\* character n-grams (1-3) with TF-IDF, 200k features, logistic regression.
 
-The baseline mostly fails on:
 
-\- Sarcasm and rhetorical questions
 
-\- Idioms made of negative words that mean praise
+\*\*Transformer:\*\* `beomi/kcbert-base` (pretrained on Korean online comments), fine-tuned for 2 epochs on a free Colab T4 GPU (about 17 minutes). Learning rate 2e-5, batch size 32, max length 128. The test set was used only once, for the final evaluation.
 
-\- Missing spaces, slang, and typos
 
-\- Reviews that mix praise and criticism
+
+\## Error analysis
+
+
+
+The baseline mostly failed on sarcasm, idioms made of negative words, missing spaces, slang, emotional characters (ㅠㅠ), and mixed reviews.
+
+
+
+On 6 hand-picked reviews the baseline got wrong, the transformer fixed 3 (a rhetorical question, text with no spaces, and a sarcastic review). It still failed on:
+
+\- An idiom meaning "can't find a single flaw"
+
+\- Slang praise with a typo
+
+\- A complaint written with many ㅠㅠ
+
+
+
+This is a tiny, hand-picked sample, so it shows behavior and is not a measure of accuracy.
+
+
+
+\## Limitations
+
+\- The transformer can be overconfident on mixed reviews: it gave a review with good acting but a disappointing story 0.01 positive, while the baseline stayed near 0.5.
+
+\- NSMC reviews are short (about 35 characters on average), so the model may not work as well on long reviews.
+
+\- Some labels in the dataset are noisy or ambiguous.
+
+
+
+\## Files
+
+\- `01\_explore.ipynb`: data exploration, cleaning, and baseline
+
+\- `02\_finetune\_kcbert.ipynb`: KcBERT fine-tuning and evaluation (run on Google Colab)
 
 
 
 \## Next
-
-\- Fine-tune a Korean transformer (KcBERT) and compare
 
 \- Streamlit demo
 

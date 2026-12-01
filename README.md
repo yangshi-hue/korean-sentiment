@@ -90,3 +90,29 @@ This is a tiny, hand-picked sample, so it shows behavior and is not a measure of
 
 \- Streamlit demo
 
+\## Demo
+
+
+
+!\[Demo](screenshots/demo.png)
+
+
+
+Run it locally:
+
+
+
+1\. Install the requirements: `pip install -r requirements.txt`
+
+2\. Train the model with `02\_finetune\_kcbert.ipynb` (Google Colab, free T4 GPU) and save it to `models/kcbert-nsmc-final/`. The model files are about 435 MB, so they are not stored in this repo.
+
+3\. Start the app: `streamlit run app.py`
+
+
+
+The model gets one idiom wrong, "흠을 잡을래야 잡을 수가 없는 스토리" ("a story with no flaws"), predicting negative with 87% confidence:
+
+
+
+!\[Failure case](screenshots/demo\_failure.png)
+

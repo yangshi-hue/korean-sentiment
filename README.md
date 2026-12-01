@@ -116,3 +116,9 @@ The model gets one idiom wrong, "흠을 잡을래야 잡을 수가 없는 스토
 
 !\[Failure case](screenshots/demo\_failure.png)
 
+\## Acknowledgements
+
+\- Dataset: \[NSMC](https://github.com/e9t/nsmc) (Naver Sentiment Movie Corpus) by e9t
+
+\- Pretrained model: \[KcBERT](https://huggingface.co/beomi/kcbert-base) by beomi
+
